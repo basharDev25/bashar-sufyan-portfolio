@@ -19,13 +19,14 @@ export function About() {
         />
 
         <div className="mt-12 grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Portrait / Architectural Placeholder Column */}
+          {/* Identity Visual Column */}
           <Reveal className="lg:col-span-5">
             <div className="mx-auto max-w-sm lg:mx-0">
               <ProfileVisual
                 src={siteConfig.profileImage}
                 alt={`Portrait of ${siteConfig.fullName}`}
                 fullName={siteConfig.fullName}
+                role={siteConfig.roleLine}
               />
             </div>
           </Reveal>
@@ -46,44 +47,26 @@ export function About() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[var(--text-muted)]">Core Discipline</dt>
+                <dt className="text-xs text-[var(--text-muted)]">Current Role</dt>
                 <dd className="mt-1 text-sm font-medium text-[var(--text-primary)]">
                   {siteConfig.roleLine}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[var(--text-muted)]">Location</dt>
+                <dt className="text-xs text-[var(--text-muted)]">University</dt>
                 <dd className="mt-1 text-sm font-medium text-[var(--text-primary)]">
-                  {siteConfig.location}
+                  Taiz University
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-[var(--text-muted)]">Collaboration</dt>
+                <dt className="text-xs text-[var(--text-muted)]">Areas of Interest</dt>
                 <dd className="mt-1 text-sm font-medium text-[var(--text-primary)]">
-                  Universities · Teams · Select Clients
+                  Software, web, data, AI, IoT, and networking
                 </dd>
               </div>
             </dl>
           </Reveal>
         </div>
-
-        {/* Full-Width Editable Statistics Row */}
-        <Reveal delay={0.12} className="mt-14">
-          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--border-subtle)] lg:grid-cols-4">
-            {siteConfig.stats.map((stat) => (
-              <div
-                key={stat.id}
-                className="flex flex-col justify-between bg-[var(--bg-surface)] p-6 sm:p-7"
-              >
-                <p className="text-xs text-[var(--text-muted)]">{stat.label}</p>
-                <p className="mt-3 font-display text-2xl font-semibold tracking-tight text-[var(--text-primary)] tabular-nums sm:text-3xl">
-                  {stat.value}
-                </p>
-                <p className="mt-2 text-xs text-[var(--text-secondary)]">{stat.detail}</p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
       </Container>
     </section>
   );

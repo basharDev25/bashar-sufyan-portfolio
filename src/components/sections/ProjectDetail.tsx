@@ -94,15 +94,17 @@ export function ProjectDetail({
               <span>GitHub Repository</span>
             </Button>
 
-            <Button
-              variant="secondary"
-              onClick={() =>
-                handleExternalClick(project.demo, 'Live Demo', 'demo')
-              }
-            >
-              <ExternalLink className="h-4 w-4" />
-              <span>Live Demo</span>
-            </Button>
+            {!isPlaceholderValue(project.demo) ? (
+              <Button
+                variant="secondary"
+                onClick={() =>
+                  handleExternalClick(project.demo, 'Live Demo', 'demo')
+                }
+              >
+                <ExternalLink className="h-4 w-4" />
+                <span>Live Demo</span>
+              </Button>
+            ) : null}
           </div>
         </header>
 
@@ -207,11 +209,7 @@ export function ProjectDetail({
               </ul>
 
               <div className="mt-6 border-t border-[var(--border-subtle)] pt-5 text-xs leading-relaxed text-[var(--text-muted)]">
-                Screenshot &amp; gallery assets can be expanded inside{' '}
-                <code className="font-mono text-[var(--text-secondary)]">
-                  src/data/projects.ts
-                </code>
-                .
+                This summary reflects the current public repository; capabilities not implemented in the code are intentionally excluded.
               </div>
             </div>
           </aside>

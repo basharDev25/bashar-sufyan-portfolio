@@ -25,7 +25,7 @@ export function Skills() {
           number="02"
           label="Capabilities"
           title="Skills & Technologies"
-          description="A structured toolkit spanning modern web interfaces, backend APIs, relational data modeling, and engineering computation."
+          description="Technologies and areas the owner listed or that appear in the public project code; categories do not imply proficiency levels."
         />
 
         {/* Balanced Bento Grid */}

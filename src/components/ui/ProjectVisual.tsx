@@ -255,9 +255,10 @@ interface ProfileVisualProps {
   src: string;
   alt: string;
   fullName: string;
+  role: string;
 }
 
-export function ProfileVisual({ src, alt, fullName }: ProfileVisualProps) {
+export function ProfileVisual({ src, alt, fullName, role }: ProfileVisualProps) {
   const [hasError, setHasError] = useState(false);
 
   if (src && !hasError) {
@@ -280,7 +281,7 @@ export function ProfileVisual({ src, alt, fullName }: ProfileVisualProps) {
             {fullName}
           </p>
           <p className="mt-0.5 text-xs text-zinc-400">
-            Software Developer · Web Developer
+            {role}
           </p>
         </div>
       </div>
@@ -296,7 +297,7 @@ export function ProfileVisual({ src, alt, fullName }: ProfileVisualProps) {
       />
 
       <div className="relative z-10 flex items-center justify-between">
-        <span className="font-mono text-xs text-[var(--text-muted)]">Portrait Slot</span>
+        <span className="font-mono text-xs text-[var(--text-muted)]">{role}</span>
         <UserRound className="h-4 w-4 text-[var(--accent-primary)]" />
       </div>
 
@@ -308,14 +309,12 @@ export function ProfileVisual({ src, alt, fullName }: ProfileVisualProps) {
           {fullName}
         </p>
         <p className="mt-1 text-xs text-[var(--text-muted)]">
-          Software Developer · Web Developer
+          {role}
         </p>
       </div>
 
       <div className="relative z-10 border-t border-[var(--border-subtle)] pt-4 text-xs text-[var(--text-muted)]">
-        Place <code className="font-mono text-[var(--text-secondary)]">profile.webp</code> in{' '}
-        <code className="font-mono text-[var(--text-secondary)]">public/images/</code> to render
-        your photo here.
+        Public projects and areas of interest are listed below.
       </div>
     </div>
   );

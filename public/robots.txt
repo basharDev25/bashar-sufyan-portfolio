@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://YOUR_DOMAIN_URL/sitemap.xml

@@ -11,9 +11,7 @@ interface ProjectsProps {
 
 const filterOptions: ProjectCategory[] = [
   'All',
-  'Web & AI',
-  'IoT & Systems',
-  'Desktop & Engineering',
+  ...Array.from(new Set(projectsData.map((project) => project.filterGroup))),
 ];
 
 export function Projects({ onOpenProject }: ProjectsProps) {
@@ -44,7 +42,7 @@ export function Projects({ onOpenProject }: ProjectsProps) {
             number="03"
             label="Work"
             title="Selected Projects"
-            description="Hardware-connected dashboards, AI study tools, academic web platforms, and engineering software."
+            description="A selected public project with implementation details verified against its repository."
           />
 
           {/* Interactive Filter Controls */}

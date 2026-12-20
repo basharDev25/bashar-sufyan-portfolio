@@ -14,7 +14,7 @@ const footerNav = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'experience', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -47,7 +47,7 @@ export function Footer({
               {siteConfig.visualName}
             </p>
             <p className="mt-1 text-xs text-[var(--text-muted)]">
-              Software Developer · Web Developer
+              {siteConfig.roleLine}
             </p>
           </div>
 

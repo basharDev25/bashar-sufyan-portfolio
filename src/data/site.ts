@@ -1,86 +1,44 @@
 import type { SiteConfig } from '../types/portfolio';
 
-/**
- * Central site configuration.
- * Update placeholder values (YOUR_EMAIL, YOUR_GITHUB_URL, YOUR_LINKEDIN_URL, YOUR_RESUME_URL)
- * with your verified personal links before deployment.
- */
+/** Central public-site configuration. Only owner-provided facts and real links belong here. */
 export const siteConfig: SiteConfig = {
-  fullName: 'Bashar Ahmed Mohammed Sufyan',
-  arabicName: 'بشار أحمد محمد سفيان',
+  fullName: 'Bashar Sufyan',
+  arabicName: 'بشار السفياني',
   visualName: 'BASHAR SUFYAN',
   brandMark: 'BASHAR',
-  roleLine: 'Software Developer · Web Developer · IT Enthusiast',
-  eyebrow: 'Software Developer / Web Developer',
-  heroHeadline: 'I build digital experiences that turn ideas into reality.',
-  heroTagline: 'Building digital experiences where technology meets design.',
+  roleLine: 'Information Technology Student',
+  eyebrow: 'Information Technology Student · Taiz University',
+  heroHeadline: 'Learning to build useful software and web experiences.',
+  heroTagline: 'Learning by building practical digital projects.',
   heroDescription:
-    'Focused on building reliable web applications and practical software systems—combining clean engineering architecture, responsive performance, and intentional interface design.',
-  aboutHeading: 'Engineering practical software with visual precision.',
+    'I am an Information Technology student at Taiz University interested in software and web development, data analysis, and applied artificial intelligence.',
+  aboutHeading: 'Software, web development, data, and technology.',
   aboutParagraphs: [
-    'I am Bashar Ahmed Mohammed Sufyan, a software and web developer focused on creating practical digital solutions and modern user experiences.',
-    'My work spans full-stack web applications, AI-assisted study tools, IoT telemetry dashboards, and desktop or signal-processing software—bringing together code quality, visual clarity, and everyday usability.',
+    'I am an Information Technology student at Taiz University with interests in software development, web applications, and data analysis.',
+    'I also explore artificial intelligence, the Internet of Things (IoT), networking, and technical support. This portfolio currently features a public PDF study-assistant prototype.',
   ],
-  profileImage: '/assets/aistudio/file_000000007ca4820bba89f1a56b961884_2_006f8e9b.jpg',
-  heroVisualImage: '/src/assets/images/hero_architecture_1796739441031.jpg',
-  location: 'YOUR_LOCATION',
-  availabilityNote: 'Open to software engineering internships, collaborations, and select web projects.',
-  resumeUrl: 'YOUR_RESUME_URL',
-  email: 'YOUR_EMAIL',
-  github: 'YOUR_GITHUB_URL',
-  linkedin: 'YOUR_LINKEDIN_URL',
+  profileImage: '',
+  heroVisualImage: '/images/hero-architecture.jpg',
+  location: '',
+  availabilityNote: '',
+  resumeUrl: '',
+  email: '',
+  github: 'https://github.com/basharDev25',
+  linkedin: '',
   socials: [
     {
       id: 'github',
       label: 'GitHub',
-      href: 'YOUR_GITHUB_URL',
-      handle: 'YOUR_GITHUB_URL',
-    },
-    {
-      id: 'linkedin',
-      label: 'LinkedIn',
-      href: 'YOUR_LINKEDIN_URL',
-      handle: 'YOUR_LINKEDIN_URL',
-    },
-    {
-      id: 'email',
-      label: 'Email',
-      href: 'YOUR_EMAIL',
-      handle: 'YOUR_EMAIL',
+      href: 'https://github.com/basharDev25',
+      handle: '@basharDev25',
     },
   ],
-  // Easily editable statistics rendered in the About section
-  stats: [
-    {
-      id: 'projects',
-      label: 'Projects Built',
-      value: '06+',
-      detail: 'Web, IoT, Desktop & DSP systems',
-    },
-    {
-      id: 'technologies',
-      label: 'Technologies',
-      value: '15+',
-      detail: 'Frontend, Backend, DB & Tooling',
-    },
-    {
-      id: 'learning',
-      label: 'Years Learning',
-      value: '03+',
-      detail: 'Continuous software & IT study',
-    },
-    {
-      id: 'focus',
-      label: 'Primary Focus',
-      value: 'Web & Software',
-      detail: 'Architecture & interface craft',
-    },
-  ],
+  stats: [],
   seo: {
-    title: 'Bashar Sufyan — Software Developer',
+    title: 'Bashar Sufyan — Information Technology Student',
     description:
-      'Personal portfolio of Bashar Sufyan, a software and web developer focused on building modern digital experiences.',
-    canonicalUrl: 'https://YOUR_DOMAIN_URL/',
+      'Portfolio of Bashar Sufyan, an Information Technology student at Taiz University interested in software and web development, data analysis, and AI.',
+    canonicalUrl: '',
   },
 };
 

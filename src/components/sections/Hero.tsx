@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowRight, Download } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
-import { siteConfig } from '../../data/site';
+import { isPlaceholderValue, siteConfig } from '../../data/site';
 import { CINEMATIC_EASE, heroLine, heroStagger, scaleIn } from '../../lib/motion';
 import { Button } from '../ui/Button';
 import { Container } from '../ui/Container';
@@ -60,10 +60,12 @@ export function Hero({ onViewProjects, onDownloadCv, onConnect }: HeroProps) {
                 <ArrowRight className="h-4 w-4" />
               </Button>
 
-              <Button variant="secondary" onClick={onDownloadCv}>
-                <Download className="h-4 w-4" />
-                <span>Download CV</span>
-              </Button>
+              {!isPlaceholderValue(siteConfig.resumeUrl) ? (
+                <Button variant="secondary" onClick={onDownloadCv}>
+                  <Download className="h-4 w-4" />
+                  <span>Download CV</span>
+                </Button>
+              ) : null}
 
               <Button variant="ghost" onClick={onConnect}>
                 <span className="link-underline">Let&apos;s Connect</span>
@@ -152,9 +154,11 @@ export function Hero({ onViewProjects, onDownloadCv, onConnect }: HeroProps) {
           <ArrowDown className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-y-0.5" />
         </a>
 
-        <span className="hidden text-xs text-[var(--text-muted)] sm:inline">
-          {siteConfig.availabilityNote}
-        </span>
+        {!isPlaceholderValue(siteConfig.availabilityNote) ? (
+          <span className="hidden text-xs text-[var(--text-muted)] sm:inline">
+            {siteConfig.availabilityNote}
+          </span>
+        ) : null}
       </Container>
     </section>
   );

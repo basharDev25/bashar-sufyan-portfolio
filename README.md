@@ -1,68 +1,72 @@
-# Bashar Sufyan — Software Developer Portfolio
+# Bashar Sufyan — Portfolio
 
-Personal portfolio for **Bashar Ahmed Mohammed Sufyan** (`بشار أحمد محمد سفيان`), designed with a dark, architectural, high-contrast visual system and modular data-driven architecture.
+A responsive, single-page portfolio for **Bashar Sufyan** (بشار السفياني), an Information Technology student at Taiz University. The page presents verified background information, technology topics, selected training, and the public SlideMind prototype.
 
-## Tech Stack
+![Portfolio home page](docs/screenshots/portfolio-home.png)
 
-- **Framework**: React 19 + TypeScript (strict mode) + Vite
-- **Styling**: Tailwind CSS v4 with semantic CSS Variables (Dark Mode default + Light Mode)
-- **Motion**: `motion` (`motion/react`) with `prefers-reduced-motion` support
-- **Icons**: `lucide-react`
-- **Typography**: Outfit (Display), Plus Jakarta Sans (Body), JetBrains Mono (Tabular indices & code)
+## Current scope
 
-## Project Structure
+- React and TypeScript single-page interface built with Vite and Tailwind CSS v4.
+- Dark theme by default with a user-selectable light theme.
+- Responsive sections for profile, skills and interests, one verified public project, education, training, and GitHub contact.
+- SlideMind project details with a screenshot and a link to its public repository.
+- No contact form, email address, CV download, analytics, authentication, or backend API is connected.
+- No production domain is configured. Canonical metadata and sitemap entries are intentionally omitted until a real deployment URL is provided.
+
+## Technology
+
+- React 19 and TypeScript
+- Vite
+- Tailwind CSS v4
+- Motion (`motion/react`)
+- Lucide icons
+
+The source is a Vite front end. Dependencies from an earlier scaffold that were not used by the portfolio source have been removed; no Gemini or server integration is part of this repository.
+
+## Run locally
+
+Use a supported Node.js release and npm:
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`. For a production build and local preview:
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+The page loads its selected fonts from Google Fonts, so those fonts require an internet connection. The Vercel rewrite in `vercel.json` supports the client-side `/projects/<slug>` route; configure an equivalent SPA fallback if deploying to another static host.
+
+## Repository structure
 
 ```text
 src/
-├── assets/images/        # Studio visual assets for hero & projects
+├── assets/images/       # Original visual assets
 ├── components/
-│   ├── sections/         # Navbar, Hero, About, Skills, Projects, ProjectDetail, Experience, Certificates, Contact, Footer
-│   └── ui/               # Button, Container, CustomCursor, CvModal, ProjectCard, ProjectVisual, Reveal, SectionHeading, ToastNotice
-├── data/
-│   ├── experience.ts     # Timeline, Education, and Certificates data
-│   ├── projects.ts       # Selected projects & case-study details
-│   ├── site.ts           # Personal identity, SEO, stats, social placeholders
-│   └── skills.ts         # Categorized skills & technologies
-├── lib/
-│   ├── i18n.ts           # Localization & RTL-ready dictionary structure
-│   └── motion.ts         # Unified animation variants
-└── types/
-    └── portfolio.ts      # Strict TypeScript interfaces
+│   ├── sections/        # Page sections and project detail view
+│   └── ui/              # Shared interface components
+├── data/                # Verified profile, project, education, and skills data
+├── lib/                 # Motion and locale helpers
+└── types/               # TypeScript interfaces
+public/
+├── images/              # Optimized public images used by the page
+├── robots.txt
+└── sitemap.xml          # Empty until a production domain is configured
+docs/screenshots/        # Captures of the running interface
 ```
 
-## Getting Started
+## Verified project
 
-```bash
-# Install dependencies
-npm install
+- **SlideMind** — a local PDF study-assistant prototype with Gemini-backed page processing when configured. Its implementation, limitations, and current state are documented in the [SlideMind repository](https://github.com/basharDev25/-SlideMind).
+- There is no live demo URL in this repository; the project card links to source code only.
 
-# Start development server (port 3000)
-npm run dev
+## Configuration
 
-# Run TypeScript type check / lint
-npm run lint
+The visible profile and project information live in `src/data/site.ts`, `src/data/projects.ts`, `src/data/experience.ts`, and `src/data/skills.ts`. Only public links and information verified or supplied by the owner should be added. No environment variables are needed to run this portfolio UI.
 
-# Build production bundle
-npm run build
-```
-
-## Customization Guide
-
-1. **Personal & Social Links (`src/data/site.ts`)**:
-   Replace `YOUR_EMAIL`, `YOUR_GITHUB_URL`, `YOUR_LINKEDIN_URL`, `YOUR_RESUME_URL`, and `YOUR_LOCATION`.
-2. **Profile Portrait**:
-   Add your photo at `public/images/profile.webp` (or update `profileImage` in `src/data/site.ts`).
-3. **Projects (`src/data/projects.ts`)**:
-   Update `github` and `demo` URLs, or add new project objects with a unique `slug`.
-4. **Education & Certificates (`src/data/experience.ts`)**:
-   Replace `YOUR_UNIVERSITY_NAME`, degree details, and certificate credentials.
-5. **SEO Canonical URL (`index.html`, `public/robots.txt`, `public/sitemap.xml`)**:
-   Replace `https://YOUR_DOMAIN_URL/` with your live production domain.
-
-## Deployment
-
-Ready for zero-config static deployment on **Vercel**:
-
-- Build Command: `npm run build`
-- Output Directory: `dist`
-- SPA Rewrite: For direct deep-links like `/projects/hydro-smart`, include a Vercel rewrite to `/index.html` (configured in `vercel.json`).
+The public site has not been assigned a canonical production URL in this repository. Add a real domain to the document metadata, `robots.txt`, and sitemap only after deployment and domain confirmation.

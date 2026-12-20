@@ -189,8 +189,8 @@ export default function App() {
               <Skills />
               <Projects onOpenProject={handleOpenProject} />
               <Experience />
-              <Certificates onPlaceholderLink={handlePlaceholderLink} />
-              <Contact onPlaceholderLink={handlePlaceholderLink} />
+              <Certificates />
+              <Contact />
             </>
           )}
         </main>
